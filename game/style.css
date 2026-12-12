@@ -1,0 +1,33 @@
+/* Lanterndeep page shell: deep-teal night, amber lantern glow, no external assets. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; min-height: 100%;
+  background: radial-gradient(1200px 700px at 50% 30%, #0b3542 0%, #04161d 62%, #020b0f 100%);
+  font-family: Georgia, "Times New Roman", serif;
+  overflow: hidden;
+}
+#stage {
+  min-height: 100vh; display: grid; place-items: center; padding: 10px;
+}
+canvas#game {
+  width: min(1280px, 98vw, calc(98vh * 16 / 9));
+  height: auto; display: block;
+  border-radius: 18px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.65), 0 0 0 1px rgba(255,196,86,.25), 0 0 90px rgba(255,170,40,.12);
+  touch-action: none; cursor: pointer; background: #06202a;
+}
+#touchpad { display: none; }
+@media (pointer: coarse) and (max-width: 760px) {
+  #touchpad {
+    display: grid; position: fixed; right: 14px; bottom: 14px; z-index: 5;
+    grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(3, 52px); gap: 4px;
+  }
+  #touchpad button {
+    border: 1px solid rgba(255,196,86,.55); border-radius: 14px;
+    background: rgba(6,32,42,.82); color: #ffd98a; font-size: 20px;
+  }
+  #touchpad button[data-dir="up"] { grid-column: 2; }
+  #touchpad button[data-dir="left"] { grid-column: 1; grid-row: 2; }
+  #touchpad button[data-dir="down"] { grid-column: 2; grid-row: 2; }
+  #touchpad button[data-dir="right"] { grid-column: 3; grid-row: 2; }
+}
